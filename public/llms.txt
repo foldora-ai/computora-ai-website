@@ -8,6 +8,12 @@
 - [Cleanora AI](https://cleanoraai.com/): Metadata-based Downloads folder organizer for Windows with exact destination previews, audit history, and undo.
 - [Galoria AI](https://galoriaai.com/): Local photo organizer for Windows that previews proposed image categories and destinations.
 
+## Website pages
+
+- [AI desktop software](https://computoraai.com/ai-desktop-software/): Overview of the Computora AI software family and its desktop-first approach.
+- [Software product family](https://computoraai.com/software-product-family/): Product comparison page for Foldora AI, Cleanora AI, and Galoria AI.
+- [About Computora AI](https://computoraai.com/about/): Company overview and product philosophy.
+
 ## Purchase options
 
 - [Computora AI Complete Bundle](https://computora.gumroad.com/l/computoraai): Foldora AI, Cleanora AI, and Galoria AI for USD 34.99 as a lifetime purchase.
