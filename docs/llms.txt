@@ -34,4 +34,7 @@
 - The complete bundle does not add macOS compatibility to Cleanora or Galoria.
 - Foldora's review-before-apply workflow is not a guaranteed one-click undo; keep a backup before bulk file moves or renames.
 - Organization workflows are local; purchasing, downloads, and updates still need internet access.
-- Product facts checked October 17, 2026. Compare the product-family page and individual product websites before purchase.
+- Foldora uses supported filenames and file contents to suggest folders and names; supported content analysis varies by format.
+- Cleanora does not analyze document meaning or recognize image subjects.
+- Galoria uses supported image analysis and heuristics for reviewed physical folder moves; it is not a full photo catalog or guaranteed duplicate detector.
+- Compare the product-family page and individual product websites for current details before purchase.

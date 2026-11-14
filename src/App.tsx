@@ -8,6 +8,10 @@ type Product = {
   eyebrow: string;
   description: string;
   detail: string;
+  platform: string;
+  fit: string;
+  limit: string;
+  docsUrl: string;
   url: string;
   image: string;
   icon?: string;
@@ -21,8 +25,12 @@ const products: Product[] = [
     seoLinkLabel: "Foldora AI file organizer",
     price: "$14.99",
     eyebrow: "Files, finally in order",
-    description: "A focused desktop organizer for messy folders, downloads, and everyday work.",
-    detail: "Foldora analyzes supported files locally, then lets you preview proposed folders and names before anything changes.",
+    description: "Organize mixed files and suggest clearer filenames on Windows and macOS.",
+    detail: "Foldora uses supported filenames and file contents locally to propose folders and names. Review the proposals before applying changes.",
+    platform: "Windows 10/11 and macOS",
+    fit: "Mixed documents, Downloads, and work files",
+    limit: "Content analysis varies by file type; review suggestions before applying them.",
+    docsUrl: "https://foldoraai.com/docs/install/",
     url: "https://foldoraai.com",
     image: "/assets/foldora-demo.png",
     icon: "/assets/foldora-icon.ico",
@@ -34,8 +42,12 @@ const products: Product[] = [
     seoLinkLabel: "Cleanora Downloads folder organizer",
     price: "$9.99",
     eyebrow: "Clarity for cluttered folders",
-    description: "An intelligent cleaner for Downloads, Desktop, Documents, and the digital spaces in between.",
-    detail: "Cleanora scans locally, explains every proposed destination, and keeps an audit trail with undo for confident cleanup.",
+    description: "Review predictable folder cleanup for Windows files and Downloads.",
+    detail: "Cleanora uses filenames, extensions, dates, and metadata to plan file moves. Preview destinations and conflicts before approving changes.",
+    platform: "Windows 10/11",
+    fit: "Downloads, Desktop, and other crowded folders",
+    limit: "Does not read document meaning or recognize image subjects.",
+    docsUrl: "https://cleanoraai.com/docs/install/",
     url: "https://cleanoraai.com",
     image: "/assets/cleanora-hero.png",
     icon: "/assets/cleanora-icon.png",
@@ -47,8 +59,12 @@ const products: Product[] = [
     seoLinkLabel: "Galoria AI photo organizer",
     price: "$14.99",
     eyebrow: "A calmer photo library",
-    description: "A desktop photo organizer that brings structure to image collections without the busywork.",
-    detail: "Galoria scans image folders locally, shows its plan first, and helps you sort with a clear, reversible workflow.",
+    description: "Sort local photo and image folders on Windows after reviewing the plan.",
+    detail: "Galoria combines supported image analysis and heuristics to propose physical folder moves. Review destinations and conflicts before applying them.",
+    platform: "Windows 10/11",
+    fit: "Screenshots, camera photos, and other image folders",
+    limit: "Not a full photo catalog or guaranteed duplicate detector.",
+    docsUrl: "https://galoriaai.com/docs/install/",
     url: "https://galoriaai.com",
     image: "/assets/galoria-hero.png",
     icon: "/assets/galoria-icon.png",
@@ -100,8 +116,8 @@ function App() {
           <div className="container hero-inner">
             <div className="hero-copy reveal">
               <p className="kicker"><span className="kicker-dot" /> COMPUTORA AI / DESKTOP SOFTWARE</p>
-              <h1>Intelligent software for a <span>cleaner digital world.</span></h1>
-              <p className="hero-lede">Computora AI creates focused desktop applications that organize, clean, and clarify the digital work around you.</p>
+              <h1>Desktop software for <span>files, folders, and photos.</span></h1>
+              <p className="hero-lede">Computora AI publishes Foldora AI, Cleanora AI, and Galoria AI. Each desktop app helps with a different local organization task and lets you review proposed changes.</p>
               <div className="hero-actions">
                 <a className="button button-light" href="#products">Explore our products <ArrowUpRight size={17} /></a>
                 <a className="text-link" href="#about">How we think <ChevronRight size={16} /></a>
@@ -133,21 +149,27 @@ function App() {
         <section className="intro section" id="about">
           <div className="container intro-grid">
             <p className="section-label">01 / THE COMPANY</p>
-            <div className="intro-copy"><h2>Software should remove friction, not add another layer.</h2><p>We build practical tools for the parts of digital life that should simply work. Each product has one clear job, a considered interface, and enough intelligence to make the next step obvious.</p></div>
+            <div className="intro-copy"><h2>Software should remove friction, not add another layer.</h2><p>We build practical tools for the parts of digital life that should simply work. Each product has one clear job, a considered interface, and enough intelligence to make the next step obvious.</p><p>Our apps analyze selected files locally. Purchase, download, and license activation require internet access; each product site explains its supported formats and review controls.</p></div>
           </div>
         </section>
 
         <section className="products section" id="products">
           <div className="container">
             <div className="section-heading"><div><p className="section-label">02 / THE PRODUCT FAMILY</p><h2>Three tools.<br /><i>One clear purpose.</i></h2></div><p className="heading-aside">Different digital spaces need different kinds of attention. Our products meet each one with calm, capable software.</p></div>
-            <div className="product-tabs" role="tablist" aria-label="Products">
-              {products.map((item, index) => <button key={item.name} role="tab" aria-selected={activeProduct === index} className={activeProduct === index ? "selected" : ""} onClick={() => setActiveProduct(index)}><span>0{index + 1}</span>{item.name}</button>)}
+            <div className="product-tabs" role="group" aria-label="Choose a product to preview">
+              {products.map((item, index) => <button key={item.name} type="button" aria-pressed={activeProduct === index} className={activeProduct === index ? "selected" : ""} onClick={() => setActiveProduct(index)}><span>0{index + 1}</span>{item.name}</button>)}
             </div>
             <div className={`product-showcase accent-${product.accent}`}>
               <div className="showcase-copy"><p className="product-eyebrow">{product.eyebrow}</p><h3>{product.name}</h3><p className="showcase-description">{product.description}</p><p className="showcase-detail">{product.detail}</p><ul>{product.points.map((point) => <li key={point}><Check size={15} /> {point}</li>)}</ul><a className="button button-dark" href={product.url} target="_blank" rel="noreferrer">Explore {product.name.replace(" AI", "")} <ArrowUpRight size={17} /></a></div>
               <div className="showcase-visual">{activeProduct === 0 ? <figure className="product-demo"><img src={product.image} alt="Foldora AI on Windows showing current and proposed folder structures side by side" width="1902" height="918" loading="lazy" /><figcaption>Actual Foldora preview: review the current and proposed folder structures before applying changes.</figcaption></figure> : <><div className="visual-glow" /><div className="window-chrome"><span /><span /><span /></div><div className="default-app-visual" aria-label={`${product.name} application preview`}><div className="default-app-top"><div className="default-app-brand">{product.icon ? <img src={product.icon} alt="" /> : <span className="mini-mark">F</span>}<strong>{product.name}</strong></div><span className="default-app-status">LOCAL WORKSPACE</span></div><div className="default-app-body"><div className="default-app-sidebar"><span className="active" /><span /><span /><span /></div><div className="default-app-content"><p className="default-app-title">{product.name.replace(" AI", "")} workspace</p><div className="default-app-lines"><i /><i /><i /></div><div className="default-app-panels"><span /><span /><span /></div><div className="default-app-footer"><b /> <small>Preview ready</small><em>Review changes</em></div></div></div></div></>}</div>
             </div>
-            <div className="product-links">{products.map((item) => <a href={item.url} target="_blank" rel="noreferrer" key={item.name}><span>{item.seoLinkLabel}</span><ArrowUpRight size={15} /></a>)}</div>
+            <div className="product-overview" aria-label="Compare Computora AI products">{products.map((item) => <article key={item.name}>
+              <h3>{item.name}</h3>
+              <p>{item.fit}</p>
+              <dl><dt>Platform</dt><dd>{item.platform}</dd><dt>Individual price</dt><dd>{item.price}</dd></dl>
+              <p className="product-limit">{item.limit}</p>
+              <div className="product-overview-links"><a href={item.url}>Official {item.name} website <ArrowUpRight size={14} /></a><a href={item.docsUrl}>Installation guide <ArrowUpRight size={14} /></a></div>
+            </article>)}</div>
           </div>
         </section>
 
@@ -193,7 +215,7 @@ function App() {
         <section className="final-cta"><div className="container final-inner"><p className="section-label">06 / START HERE</p><h2>Find the right tool<br /><i>for your digital workspace.</i></h2><a className="button button-light" href="#products">Explore our software <ArrowUpRight size={17} /></a><div className="final-products">{products.map((item) => <a href={item.url} target="_blank" rel="noreferrer" key={item.name}>{item.icon ? <img src={item.icon} alt="" /> : <span className="mini-mark">F</span>}<span>{item.name}</span><ArrowUpRight size={15} /></a>)}</div></div></section>
       </main>
 
-      <footer className="footer"><div className="container footer-top"><a className="wordmark" href="#top"><img className="brand-icon" src="/assets/computora-icon.png" alt="" /><span>Computora <em>AI</em></span></a><p>Intelligent desktop software<br />for a cleaner digital world.</p><div className="footer-nav"><div><p>Products</p>{products.map((item) => <a href={item.url} key={item.name}>{item.seoLinkLabel}</a>)}</div><div><p>Resources</p><a href="/ai-desktop-software/">AI desktop software</a><a href="/software-product-family/">Product family</a><a href="/about/">About Computora AI</a></div><div><p>Company</p><a href="#support">Support</a><a href="mailto:support@computoraai.com">support@computoraai.com</a></div></div></div><div className="container footer-bottom"><span>Copyright 2026 Computora AI</span><span>Focused tools. Less digital clutter.</span><div><a href="/about/">Privacy</a><a href="/about/">Terms</a></div></div></footer>
+      <footer className="footer"><div className="container footer-top"><a className="wordmark" href="#top"><img className="brand-icon" src="/assets/computora-icon.png" alt="" /><span>Computora <em>AI</em></span></a><p>Desktop software for files,<br />folders, and photos.</p><div className="footer-nav"><div><p>Products</p>{products.map((item) => <a href={item.url} key={item.name}>{item.seoLinkLabel}</a>)}</div><div><p>Resources</p><a href="/ai-desktop-software/">AI desktop software</a><a href="/software-product-family/">Product family</a><a href="/about/">About Computora AI</a></div><div><p>Support</p><a href="mailto:support@computoraai.com">Email Computora AI</a>{products.map((item) => <a href={item.docsUrl} key={item.name}>{item.name} installation</a>)}</div></div></div><div className="container footer-bottom"><span>Copyright 2026 Computora AI</span><span>Focused tools. Less digital clutter.</span></div></footer>
     </div>
   );
 }
