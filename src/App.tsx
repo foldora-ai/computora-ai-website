@@ -81,7 +81,19 @@ const bundle = {
   paypalUrl: "https://www.paypal.com/ncp/payment/2Z26KQBUTMAC4",
 };
 
-const businessContactUrl = `mailto:support@computoraai.com?subject=${encodeURIComponent("Computora AI — Business Inquiry")}`;
+const businessEmailBody = [
+  "Hello Computora AI team,",
+  "",
+  "Product(s): Foldora AI / Galoria AI / Cleanora AI (select as needed)",
+  "Company or team:",
+  "Approximate computers/users:",
+  "Platforms needed (Windows, macOS, or mixed):",
+  "Organization workflow:",
+  "Reply email:",
+  "",
+  "Please do not attach files or confidential documents.",
+].join("\n");
+const businessContactUrl = "mailto:support@computoraai.com?subject=" + encodeURIComponent("Computora AI — Business Inquiry") + "&body=" + encodeURIComponent(businessEmailBody);
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
