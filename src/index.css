@@ -46,3 +46,11 @@
 .product-overview-links a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){.product-overview{grid-template-columns:1fr}.product-overview article{padding:22px}}
 .product-demo{position:relative;z-index:1;width:100%;margin:0}.product-demo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 45px rgba(0,0,0,.18)}.product-demo figcaption{margin-top:14px;font-size:12px;line-height:1.6;color:var(--muted)}
+.business-section{background:#ebece7;border-top:1px solid #d8d9d2;border-bottom:1px solid #d8d9d2}
+.business-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:60px}
+.business-copy{max-width:740px}
+.business-section h2{font-size:clamp(40px,4.4vw,64px);line-height:1.08;letter-spacing:-.06em;font-weight:600;margin:24px 0 22px}
+.business-section h2 i{font-weight:500;color:#66675f}
+.business-copy>p:last-child{max-width:650px;font-size:16px;line-height:1.75;color:#55564f;margin:0}
+.business-button{max-width:270px;text-align:center;line-height:1.35}
+@media(max-width:800px){.business-inner{grid-template-columns:1fr;gap:30px}.business-section h2{font-size:clamp(38px,10vw,56px)}.business-button{max-width:none;width:fit-content}}

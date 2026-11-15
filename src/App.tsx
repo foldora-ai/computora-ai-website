@@ -81,6 +81,8 @@ const bundle = {
   paypalUrl: "https://www.paypal.com/ncp/payment/2Z26KQBUTMAC4",
 };
 
+const businessContactUrl = `mailto:support@computoraai.com?subject=${encodeURIComponent("Computora AI — Business Inquiry")}`;
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProduct, setActiveProduct] = useState(0);
@@ -211,6 +213,17 @@ function App() {
         </section>
 
         <section className="statement section"><div className="container statement-inner"><p className="section-label">05 / THE LONG VIEW</p><blockquote>"We build focused software for the parts of digital life that should simply work."</blockquote><p className="statement-copy">Foldora, Cleanora, and Galoria are the beginning of a broader family of intelligent desktop tools - each small enough to feel personal, and considered enough to last.</p><a className="text-link dark-link" href="/software-product-family/">Meet the product family <ChevronRight size={16} /></a></div></section>
+
+        <section className="business-section section" id="business" aria-labelledby="business-heading">
+          <div className="container business-inner">
+            <div className="business-copy">
+              <p className="section-label">For organizations and professional teams</p>
+              <h2 id="business-heading">Software for individuals. <i>Solutions for business.</i></h2>
+              <p>Computora AI publishes Foldora AI, Cleanora AI, and Galoria AI for file, folder, and image organization. Business licensing is available on request. For company licensing, multi-computer requirements, or team use, contact us to discuss your needs directly.</p>
+            </div>
+            <a className="button button-dark business-button" href={businessContactUrl}>Contact Computora AI for Business <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
+        </section>
 
         <section className="final-cta"><div className="container final-inner"><p className="section-label">06 / START HERE</p><h2>Find the right tool<br /><i>for your digital workspace.</i></h2><a className="button button-light" href="#products">Explore our software <ArrowUpRight size={17} /></a><div className="final-products">{products.map((item) => <a href={item.url} target="_blank" rel="noreferrer" key={item.name}>{item.icon ? <img src={item.icon} alt="" /> : <span className="mini-mark">F</span>}<span>{item.name}</span><ArrowUpRight size={15} /></a>)}</div></div></section>
       </main>
