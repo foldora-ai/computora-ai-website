@@ -54,3 +54,5 @@
 .business-copy>p:last-child{max-width:650px;font-size:16px;line-height:1.75;color:#55564f;margin:0}
 .business-button{max-width:270px;text-align:center;line-height:1.35}
 @media(max-width:800px){.business-inner{grid-template-columns:1fr;gap:30px}.business-section h2{font-size:clamp(38px,10vw,56px)}.business-button{max-width:none;width:fit-content}}
+.bundle-mac-note{margin:0 0 20px;color:#d5d4ce;font-size:13px;line-height:1.6}
+.bundle-mac-note a{color:#c5d4ff;text-decoration:underline;text-underline-offset:3px}
