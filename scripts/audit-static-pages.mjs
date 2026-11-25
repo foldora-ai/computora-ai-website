@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SITE_URL = "https://computoraai.com";
-const DIST_DIR = path.resolve("dist");
+const DIST_DIR = path.resolve(process.argv[2] || "dist");
 
 function read(filePath) {
   return fs.readFileSync(filePath, "utf8");

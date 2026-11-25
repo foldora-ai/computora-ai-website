@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { homepageFaqs } from "./content/homepageFaqs";
 import { ArrowUpRight, Check, ChevronRight, Menu, X } from "lucide-react";
 
 type Product = {
@@ -217,6 +218,18 @@ function App() {
               </div>
               <small>One payment. Three desktop apps. Lifetime access.</small>
             </aside>
+          </div>
+        </section>
+
+        <section className="section" id="faq" aria-labelledby="homepage-faq-title">
+          <div className="container">
+            <h2 id="homepage-faq-title">Frequently asked questions</h2>
+            <div className="product-overview">
+              {homepageFaqs.map(({ q, a }) => (
+                <article key={q}><h3>{q}</h3><p>{a}</p></article>
+              ))}
+            </div>
+            <p><a href="/software-product-family/">Compare the products and supported platforms</a></p>
           </div>
         </section>
 
