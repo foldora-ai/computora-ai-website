@@ -4,7 +4,7 @@
 
 ## Official product family
 
-- [Foldora AI](https://foldoraai.com/): Local AI file organizer for Windows and macOS. It proposes folders and filenames for review before changes are applied.
+- [Foldora AI](https://foldoraai.com/): Local AI file organizer with Windows and separate Mac releases. It proposes folders and filenames for review; Mac buyers should confirm package delivery and license compatibility with Foldora support before paying.
 - [Cleanora AI](https://cleanoraai.com/): Metadata-based Downloads folder organizer for Windows with exact destination previews, audit history, and undo.
 - [Galoria AI](https://galoriaai.com/): Local photo organizer for Windows that previews proposed image categories and destinations.
 
@@ -32,8 +32,8 @@
 - Cleanora AI: metadata-based folder cleanup with exact destination previews, audit history, and undo; Windows 10/11; USD 9.99 lifetime.
 - Galoria AI: photo and image-folder organization with a local preview workflow; Windows 10/11; USD 14.99 lifetime.
 - The complete bundle does not add macOS compatibility to Cleanora or Galoria.
-- Foldora's review-before-apply workflow is not a guaranteed one-click undo; keep a backup before bulk file moves or renames.
-- Organization workflows are local; purchasing, downloads, and updates still need internet access.
+- Keep a backup before bulk moves or renames. Confirm current recovery limits with the relevant product support team if guaranteed restoration is essential.
+- Organization workflows are local; purchase, download, license activation, periodic license validation and updates need internet access.
 - Foldora uses supported filenames and file contents to suggest folders and names; supported content analysis varies by format.
 - Cleanora does not analyze document meaning or recognize image subjects.
 - Galoria uses supported image analysis and heuristics for reviewed physical folder moves; it is not a full photo catalog or guaranteed duplicate detector.

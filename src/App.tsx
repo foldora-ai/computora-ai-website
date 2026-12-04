@@ -27,10 +27,10 @@ const products: Product[] = [
     price: "$14.99",
     eyebrow: "Files, finally in order",
     description: "Organize mixed files and suggest clearer filenames on Windows and macOS.",
-    detail: "Foldora uses supported filenames and file contents locally to propose folders and names. Review the proposals before applying changes.",
+    detail: "Foldora uses filenames and available supported file content locally to suggest folders and clearer names. Review the plan before changes. Mac buyers should confirm package delivery and license compatibility with Foldora support before paying.",
     platform: "Windows 10/11 and macOS",
     fit: "Mixed documents, Downloads, and work files",
-    limit: "Review suggested folders and filenames before applying changes.",
+    limit: "Content analysis varies by format. Confirm Mac delivery and license compatibility before purchase.",
     docsUrl: "https://foldoraai.com/docs/install/",
     url: "https://foldoraai.com",
     image: "/assets/foldora-demo.png",
@@ -164,7 +164,7 @@ function App() {
         <section className="intro section" id="about">
           <div className="container intro-grid">
             <p className="section-label">01 / THE COMPANY</p>
-            <div className="intro-copy"><h2>Software should remove friction, not add another layer.</h2><p>We build practical tools for the parts of digital life that should simply work. Each product has one clear job, a considered interface, and enough intelligence to make the next step obvious.</p><p>Our apps analyze selected files locally. Purchase, download, and license activation require internet access; each product site explains its supported formats and review controls.</p></div>
+            <div className="intro-copy"><h2>Software should remove friction, not add another layer.</h2><p>We build practical tools for the parts of digital life that should simply work. Each product has one clear job, a considered interface, and enough intelligence to make the next step obvious.</p><p>Our apps analyze selected files locally. Purchase, download, license activation and periodic license validation require internet access; each product site explains its supported formats and review controls.</p></div>
           </div>
         </section>
 
