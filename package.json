@@ -12,7 +12,12 @@
     "deploy": "npm run build && shx cp -r dist/* docs/",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prebuild": "node scripts/check-public-artifacts.mjs public",
+    "postbuild": "node scripts/check-public-artifacts.mjs dist",
+    "predeploy": "node scripts/check-public-artifacts.mjs public docs",
+    "postdeploy": "node scripts/check-public-artifacts.mjs docs",
+    "security:public": "node scripts/check-public-artifacts.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -93,4 +98,3 @@
     "vitest": "^3.2.4"
   }
 }
-

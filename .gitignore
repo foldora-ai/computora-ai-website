@@ -17,3 +17,13 @@ dist/
 /GUMROAD_BUNDLE_LAUNCH_KIT.md
 /operations/business-inquiry-reply.md
 /GUMROAD_BUNDLE_LISTING_READY.md
+
+# Keep internal notes out of static publication roots.
+/public/marketing/
+/public/operations/
+/public/private/
+/public/internal/
+/docs/marketing/
+/docs/operations/
+/docs/private/
+/docs/internal/
