@@ -1,0 +1,9 @@
+.bundle-delivery-note{margin:0 0 18px;color:#c8c7c0;font-size:12px;line-height:1.6}
+.bundle-actions button:disabled{cursor:not-allowed;opacity:.6}
+.bundle-actions small{margin-top:0;text-align:left;font-size:11px;line-height:1.5;letter-spacing:0}
+
+.paddle-payment-method-list{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;padding:0!important;margin:0!important;list-style:none}.paddle-payment-method{display:block!important;border:1px solid #494840;border-radius:4px;padding:4px 8px;color:#ccc;font-size:11px}.paddle-payment-method-note,.paddle-checkout-assurance{font-size:11px;line-height:1.6;color:#c8c7c0;text-align:center;margin:8px 0 0}.bundle-actions>button{width:100%}
+
+.bundle-actions .button{height:48px;min-height:48px;width:100%;padding:12px 24px;border:1px solid transparent;border-radius:7px;gap:8px;font-family:inherit;line-height:24px;font-size:16px;font-weight:600;cursor:pointer}.bundle-actions .paddle-primary-button{background:linear-gradient(135deg,#8aabff,#7c68ed);color:#11110f;box-shadow:0 10px 30px rgba(0,0,0,.18)}.bundle-actions .paddle-primary-button:hover{filter:brightness(1.05)}.bundle-actions .paddle-gumroad-alternative{border-color:#69685f;background:transparent;color:#f5f4ef;text-decoration:none}.bundle-actions .paddle-gumroad-alternative:hover{border-color:#b9b8ad;background:rgba(255,255,255,.05)}.gumroad-brand{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:4px;background:#ff90e8}.gumroad-brand img{display:block}
+
+@media(max-width:359px){.bundle-actions .button{font-size:14px;padding-left:12px;padding-right:12px;white-space:nowrap}}

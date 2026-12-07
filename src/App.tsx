@@ -1,6 +1,10 @@
+import { PaymentMethods } from "./PaymentMethods";
 import { useState } from "react";
 import { homepageFaqs } from "./content/homepageFaqs";
 import { ArrowUpRight, Check, ChevronRight, Menu, X } from "lucide-react";
+import { paddlePrimaryVisible } from "./paddleCheckout";
+import PaddleCheckoutButton from "./PaddleCheckoutButton";
+import "./paddle-checkout.css";
 
 type Product = {
   name: string;
@@ -204,7 +208,7 @@ function App() {
               </div>
             </div>
             <aside className="bundle-card" aria-label="Computora AI Complete Bundle pricing">
-              <p className="bundle-eyebrow">Computora AI Complete Bundle</p>
+              <p className="bundle-eyebrow">Computora AI Complete Bundle</p><p className="bundle-delivery-note">One-time purchase. Lifetime licenses. No subscription.</p>
               <div className="bundle-price"><strong>{bundle.price}</strong><del>{bundle.referencePrice}</del></div>
               <p className="bundle-saving">Save {bundle.savings} versus buying separately</p>
               <ul>
@@ -212,9 +216,14 @@ function App() {
                 <li><Check size={16} /> Cleanora AI lifetime license</li>
                 <li><Check size={16} /> Galoria AI lifetime license</li>
               </ul>
+              <p className="bundle-delivery-note">After payment, we manually confirm your order, generate three separate product licenses, and email them to the checkout address. Delivery is not instant; processing time varies.</p>
               <div className="bundle-actions">
-                <a className="button button-light" href={bundle.checkoutUrl} target="_blank" rel="noreferrer">Buy bundle with card <ArrowUpRight size={17} /></a>
-                <a className="button button-paypal" href={bundle.paypalUrl} target="_blank" rel="noreferrer">Buy bundle with PayPal <ArrowUpRight size={17} /></a>
+                <PaddleCheckoutButton />
+                {paddlePrimaryVisible && <PaymentMethods />}
+                {!paddlePrimaryVisible && <a className="button button-light" href={bundle.checkoutUrl} target="_blank" rel="noreferrer">Buy bundle with card <ArrowUpRight size={17} /></a>}
+                <a className="button button-paypal" href={bundle.paypalUrl} target="_blank" rel="noreferrer">Pay with PayPal <ArrowUpRight size={17} /></a>
+                {paddlePrimaryVisible && <a className="button paddle-gumroad-alternative" href={bundle.checkoutUrl} target="_blank" rel="noreferrer"><span className="gumroad-brand" aria-hidden="true"><img src="/gumroad-mark.svg" alt="" width="16" height="16" /></span>Buy via Gumroad</a>}
+                {paddlePrimaryVisible && <p className="paddle-checkout-assurance">Secure checkout powered by Paddle. Your license keys will be delivered by email.</p>}
               </div>
               <small>One payment. Three desktop apps. Lifetime access.</small>
             </aside>
