@@ -216,7 +216,7 @@ function App() {
                 <li><Check size={16} /> Cleanora AI lifetime license</li>
                 <li><Check size={16} /> Galoria AI lifetime license</li>
               </ul>
-              <p className="bundle-delivery-note">After payment, we manually confirm your order, generate three separate product licenses, and email them to the checkout address. Delivery is not instant; processing time varies.</p>
+              <p className="bundle-delivery-note">Your license keys will be delivered instantly by email after successful payment.</p>
               <div className="bundle-actions">
                 <PaddleCheckoutButton />
                 {paddlePrimaryVisible && <PaymentMethods />}

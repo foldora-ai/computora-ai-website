@@ -51,7 +51,7 @@ async function ensurePaddle(): Promise<LivePaddleApi> {
       // Fresh pages use Paddle's default LIVE environment, with no Sandbox imports.
       // Paddle itself opens _ptxn links at initialization. Do not replace their items.
       paddle.Initialize({ token, eventCallback: event => {
-        if (event.name === "checkout.completed") notify?.("Checkout completed. We will verify your payment and email your license manually. The receipt is separate from the license email.");
+        if (event.name === "checkout.completed") notify?.("Checkout completed. Your license details will be delivered instantly by email after successful payment. The receipt is separate from the license email.");
         if (event.name === "checkout.payment.failed" || event.name === "checkout.error") notify?.("Checkout could not be completed. Please retry or choose another payment option.");
       }});
       initialized = true;
@@ -79,7 +79,7 @@ export function initializePaddleTransactionLink(): void {
   const status = document.createElement("p");
   status.setAttribute("role", "status");
   status.style.cssText = "margin:0;padding:16px;text-align:center;font:inherit";
-  status.textContent = "Your license will be delivered by email after manual payment verification. Delivery is not instant.";
+  status.textContent = "Your license details will be delivered instantly by email after successful payment.";
   document.body.append(status);
   notify = message => { status.textContent = message; };
   try {
