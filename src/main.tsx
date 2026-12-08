@@ -1,4 +1,4 @@
-import { initializePaddleTransactionLink } from "./paddleCheckout";
+import { initializePaddleTransactionLink, installStaticPurchaseButtons } from "./paddleCheckout";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
@@ -11,3 +11,6 @@ createRoot(document.getElementById("root")!).render(
 );
 
 initializePaddleTransactionLink();
+
+import "./purchase.css";
+installStaticPurchaseButtons(() => {});

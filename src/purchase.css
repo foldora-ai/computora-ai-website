@@ -1,0 +1,25 @@
+/* Purchase controls only; original product design/download buttons remain scoped out. */
+.purchase-panel{padding:24px!important;color:#f3f4f6}
+.purchase-panel p,.purchase-panel li{font-size:16px!important;line-height:1.6!important;color:#d5d9e2}
+.purchase-panel .text-primary,.purchase-panel .text-primary-readable{color:#b6caff}
+.purchase-options{gap:12px!important;margin-top:24px!important}
+.purchase-options>button,.purchase-options>a{height:56px!important;min-height:56px!important;width:100%;font-size:18px!important;line-height:24px!important;font-weight:600!important;padding:12px 16px!important;white-space:nowrap;border-radius:8px}
+.purchase-options>button:focus-visible,.purchase-options>a:focus-visible,.purchase-direct:focus-visible{outline:3px solid #c0cdff;outline-offset:4px}
+.purchase-options>a:last-of-type{border-color:#8993a3!important}
+.purchase-options>p,.purchase-help{font-size:16px!important;line-height:1.6!important;color:#d5d9e2!important}
+.purchase-options>p{margin-top:4px!important}
+.purchase-tax{font-size:16px!important;line-height:1.6!important;color:#d5d9e2!important;margin-top:12px}
+.purchase-methods ul{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;padding:0!important;margin:0!important;list-style:none}
+.purchase-methods li{display:flex!important;align-items:center;justify-content:center;width:44px;height:32px;padding:4px;border-radius:5px;background:#fff;border:1px solid #c7cbd2}
+.purchase-methods img{width:36px;height:24px;object-fit:contain;display:block}
+.purchase-methods p{font-size:16px!important;line-height:1.5!important;color:#cbd0da!important;margin:8px 0 0;text-align:center}
+.purchase-info{border:1px solid hsl(var(--border));border-radius:12px;padding:24px;color:inherit}
+.purchase-info h3{font-size:20px;font-weight:600;margin:0 0 12px}
+.purchase-info p,.purchase-info li,.purchase-info summary{font-size:16px;line-height:1.65}
+.purchase-info summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:600}
+.purchase-info a,.purchase-help a{text-decoration:underline;text-underline-offset:3px}
+.purchase-direct{min-height:48px;font-size:16px!important;line-height:24px!important;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;white-space:nowrap;border-radius:8px}
+.purchase-notice{position:fixed;z-index:100;bottom:16px;left:16px;right:16px;margin:0;padding:16px;border:1px solid #8791a1;border-radius:10px;background:#14161d;color:#f5f6f8;font-size:16px;line-height:1.5;box-shadow:0 8px 30px #0008}
+.bundle-copy .purchase-info{margin-top:24px}.purchase-info ol{list-style:decimal;padding-left:24px}.purchase-info li+li{margin-top:8px}
+.bundle-card.purchase-panel small{font-size:16px;line-height:1.6}
+@media(max-width:639px){.purchase-panel{padding:20px!important}.purchase-options>button,.purchase-options>a{font-size:16px!important;padding-left:10px!important;padding-right:10px!important}.purchase-direct{font-size:16px!important;padding-left:12px;padding-right:12px}}

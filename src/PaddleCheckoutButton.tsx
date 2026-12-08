@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { openPaddleLiveCheckout, paddlePrimaryVisible, paddleProductionPreview } from "./paddleCheckout";
 
-export default function PaddleCheckoutButton() {
+export default function PaddleCheckoutButton({ location = "pricing", className, children }: { location?: string; className?: string; children?: ReactNode } = {}) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const opening = useRef(false);
@@ -17,10 +17,10 @@ export default function PaddleCheckoutButton() {
     } finally { opening.current = false; setBusy(false); }
   }
   return <>
-    <button type="button" disabled={paddleProductionPreview || busy} onClick={handleClick} className="button paddle-primary-button">
-      {busy ? "Opening checkout…" : "Buy Computora Bundle — $34.99"}
+    <button type="button" disabled={paddleProductionPreview || busy} onClick={handleClick} className={className || "button paddle-primary-button"}>
+      {busy ? "Opening checkout…" : children || "Buy Bundle — $34.99"}
     </button>
-    {status && <p role="status" aria-live="polite">{status}</p>}
+    {status && <p role="status" aria-live="polite" className={location === "pricing" ? undefined : "purchase-notice"}>{status}</p>}
     {paddleProductionPreview && <p role="status">Local design preview. Payments are disabled.</p>}
   </>;
 }

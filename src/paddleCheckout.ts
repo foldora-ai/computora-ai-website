@@ -1,5 +1,5 @@
 type LivePaddleApi = {
-  Initialize: (options: { token: string; eventCallback: (event: { name: string }) => void }) => void;
+  Initialize: (options: { token: string; checkout?: { settings: { displayMode: "overlay"; variant: "one-page" } }; eventCallback: (event: { name: string }) => void }) => void;
   Checkout: { open: (options: { items: Array<{ priceId: string; quantity: number }> } | { transactionId: string }) => void };
 };
 
@@ -50,7 +50,7 @@ async function ensurePaddle(): Promise<LivePaddleApi> {
     if (!initialized) {
       // Fresh pages use Paddle's default LIVE environment, with no Sandbox imports.
       // Paddle itself opens _ptxn links at initialization. Do not replace their items.
-      paddle.Initialize({ token, eventCallback: event => {
+      paddle.Initialize({ token, checkout: { settings: { displayMode: "overlay", variant: "one-page" } }, eventCallback: event => {
         if (event.name === "checkout.completed") notify?.("Checkout completed. Your license details will be delivered instantly by email after successful payment. The receipt is separate from the license email.");
         if (event.name === "checkout.payment.failed" || event.name === "checkout.error") notify?.("Checkout could not be completed. Please retry or choose another payment option.");
       }});
@@ -90,4 +90,22 @@ export function initializePaddleTransactionLink(): void {
   } catch (error) {
     status.textContent = error instanceof Error ? error.message : "Invalid payment link.";
   }
+}
+
+// Bind only the static homepage mirror; React purchase buttons use their own handler.
+export function installStaticPurchaseButtons(onIntent: () => void): void {
+  if (!paddleLiveReady) {
+    document.querySelectorAll<HTMLElement>("[data-paddle-buy]").forEach(button => { button.hidden = true; });
+    return;
+  }
+  document.addEventListener("click", async event => {
+    const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button[data-paddle-buy]") : null;
+    if (!target || target.disabled) return;
+    event.preventDefault(); target.disabled = true;
+    const status = document.createElement("p"); status.setAttribute("role", "status");
+    target.closest("[data-purchase-summary]")?.append(status);
+    try { await openPaddleLiveCheckout(message => { status.textContent = message; }); onIntent(); }
+    catch (error) { status.textContent = error instanceof Error ? error.message : "Please use PayPal or Gumroad, or contact support."; }
+    finally { target.disabled = false; }
+  });
 }

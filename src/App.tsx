@@ -124,7 +124,7 @@ function App() {
             <a href="#about" onClick={closeMenu}>Company</a>
             <a href="/ai-desktop-software/" onClick={closeMenu}>AI desktop software</a>
             <a href="#support" onClick={closeMenu}>Support</a>
-            <a className="nav-cta" href="#products" onClick={closeMenu}>Explore our software <ArrowUpRight size={15} /></a>
+            <PaddleCheckoutButton location="header" className="nav-cta purchase-direct">Buy Bundle — $34.99</PaddleCheckoutButton>
           </div>
         </nav>
       </header>
@@ -139,7 +139,7 @@ function App() {
               <p className="hero-lede">Computora AI publishes Foldora AI, Cleanora AI, and Galoria AI. Each desktop app helps with a different local organization task and lets you review proposed changes.</p>
               <div className="hero-actions">
                 <a className="button button-light" href="#products">Explore our products <ArrowUpRight size={17} /></a>
-                <a className="text-link" href="#about">How we think <ChevronRight size={16} /></a>
+                <PaddleCheckoutButton location="hero" className="text-link purchase-direct">Buy Bundle — $34.99</PaddleCheckoutButton>
               </div>
             </div>
             <div className="ecosystem-orbit reveal delay-1" aria-label="The Computora AI product family">
@@ -206,8 +206,9 @@ function App() {
                   </div>
                 ))}
               </div>
+              <div className="purchase-info"><h3>After you buy</h3><ol><li>Open your license email and copy your keys.</li><li>Download and install each app using your purchase instructions.</li><li>Open each app, paste its key and choose Activate.</li></ol><p><a href="https://foldoraai.com/docs/install/">Foldora guide</a> · <a href="https://cleanoraai.com/docs/install/">Cleanora guide</a> · <a href="https://galoriaai.com/docs/install/">Galoria guide</a></p></div>
             </div>
-            <aside className="bundle-card" aria-label="Computora AI Complete Bundle pricing">
+            <aside className="bundle-card purchase-panel" aria-label="Computora AI Complete Bundle pricing">
               <p className="bundle-eyebrow">Computora AI Complete Bundle</p><p className="bundle-delivery-note">One-time purchase. Lifetime licenses. No subscription.</p>
               <div className="bundle-price"><strong>{bundle.price}</strong><del>{bundle.referencePrice}</del></div>
               <p className="bundle-saving">Save {bundle.savings} versus buying separately</p>
@@ -216,16 +217,17 @@ function App() {
                 <li><Check size={16} /> Cleanora AI lifetime license</li>
                 <li><Check size={16} /> Galoria AI lifetime license</li>
               </ul>
-              <p className="bundle-delivery-note">Your license keys will be delivered instantly by email after successful payment.</p>
-              <div className="bundle-actions">
+              <p className="bundle-delivery-note">License keys emailed instantly after successful payment.</p>
+              <p className="purchase-tax">Prices in USD. Any applicable tax is shown before you pay.</p>
+              <div className="bundle-actions purchase-options">
                 <PaddleCheckoutButton />
                 {paddlePrimaryVisible && <PaymentMethods />}
                 {!paddlePrimaryVisible && <a className="button button-light" href={bundle.checkoutUrl} target="_blank" rel="noreferrer">Buy bundle with card <ArrowUpRight size={17} /></a>}
                 <a className="button button-paypal" href={bundle.paypalUrl} target="_blank" rel="noreferrer">Pay with PayPal <ArrowUpRight size={17} /></a>
                 {paddlePrimaryVisible && <a className="button paddle-gumroad-alternative" href={bundle.checkoutUrl} target="_blank" rel="noreferrer"><span className="gumroad-brand" aria-hidden="true"><img src="/gumroad-mark.svg" alt="" width="16" height="16" /></span>Buy via Gumroad</a>}
-                {paddlePrimaryVisible && <p className="paddle-checkout-assurance">Secure checkout powered by Paddle. Your license keys will be delivered by email.</p>}
+                {paddlePrimaryVisible && <p className="paddle-checkout-assurance">Secure payment through Paddle.</p>}
               </div>
-              <small>One payment. Three desktop apps. Lifetime access.</small>
+
             </aside>
           </div>
         </section>
