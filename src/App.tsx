@@ -1,278 +1,81 @@
-import { PaymentMethods } from "./PaymentMethods";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, FolderOpen, LifeBuoy, Menu, Monitor, ShieldCheck, X } from "lucide-react";
 import { homepageFaqs } from "./content/homepageFaqs";
-import { ArrowUpRight, Check, ChevronRight, Menu, X } from "lucide-react";
+import { bundledProducts, products } from "./content/products";
+import { PaymentMethods } from "./PaymentMethods";
 import { paddlePrimaryVisible } from "./paddleCheckout";
 import PaddleCheckoutButton from "./PaddleCheckoutButton";
 import "./paddle-checkout.css";
 
-type Product = {
-  name: string;
-  seoLinkLabel: string;
-  price: string;
-  eyebrow: string;
-  description: string;
-  detail: string;
-  platform: string;
-  fit: string;
-  limit: string;
-  docsUrl: string;
-  url: string;
-  image: string;
-  icon?: string;
-  accent: string;
-  points: string[];
-};
+const businessContactUrl = "mailto:support@computoraai.com?subject=" + encodeURIComponent("Computora AI — Business Inquiry") + "&body=" + encodeURIComponent("Hello Computora AI team,\n\nProduct(s):\nCompany or team:\nApproximate computers/users:\nPlatforms needed:\nWorkflow:\nReply email:\n\nPlease do not attach files or confidential documents.");
 
-const products: Product[] = [
-  {
-    name: "Foldora AI",
-    seoLinkLabel: "Foldora AI file organizer",
-    price: "$14.99",
-    eyebrow: "Files, finally in order",
-    description: "Organize mixed files and suggest clearer filenames on Windows and macOS.",
-    detail: "Foldora uses filenames and available supported file content locally to suggest folders and clearer names. Review the plan before changes. Mac buyers should confirm package delivery and license compatibility with Foldora support before paying.",
-    platform: "Windows 10/11 and macOS",
-    fit: "Mixed documents, Downloads, and work files",
-    limit: "Content analysis varies by format. Confirm Mac delivery and license compatibility before purchase.",
-    docsUrl: "https://foldoraai.com/docs/install/",
-    url: "https://foldoraai.com",
-    image: "/assets/foldora-demo.png",
-    icon: "/assets/foldora-icon.ico",
-    accent: "blue",
-    points: ["Local file analysis", "Preview before applying", "Organize and rename files"],
-  },
-  {
-    name: "Cleanora AI",
-    seoLinkLabel: "Cleanora Downloads folder organizer",
-    price: "$9.99",
-    eyebrow: "Clarity for cluttered folders",
-    description: "Review predictable folder cleanup for Windows files and Downloads.",
-    detail: "Cleanora uses filenames, extensions, dates, and metadata to plan file moves. Preview destinations and conflicts before approving changes.",
-    platform: "Windows 10/11",
-    fit: "Downloads, Desktop, and other crowded folders",
-    limit: "Review metadata-based destinations and conflicts before approving moves.",
-    docsUrl: "https://cleanoraai.com/docs/install/",
-    url: "https://cleanoraai.com",
-    image: "/assets/cleanora-hero.png",
-    icon: "/assets/cleanora-icon.png",
-    accent: "teal",
-    points: ["Exact destination previews", "Exclude anything you want", "Audit trail and undo"],
-  },
-  {
-    name: "Galoria AI",
-    seoLinkLabel: "Galoria AI photo organizer",
-    price: "$14.99",
-    eyebrow: "A calmer photo library",
-    description: "Sort local photo and image folders on Windows after reviewing the plan.",
-    detail: "Galoria combines supported image analysis and heuristics to propose physical folder moves. Review destinations and conflicts before applying them.",
-    platform: "Windows 10/11",
-    fit: "Screenshots, camera photos, and other image folders",
-    limit: "Choose which images move into ordinary Windows folders.",
-    docsUrl: "https://galoriaai.com/docs/install/",
-    url: "https://galoriaai.com",
-    image: "/assets/galoria-hero.png",
-    icon: "/assets/galoria-icon.png",
-    accent: "violet",
-    points: ["Built for image folders", "Plan before moving", "Local workflow and undo"],
-  },
-];
-
-const bundle = {
-  price: "$34.99",
-  referencePrice: "$39.97",
-  savings: "$4.98",
-  checkoutUrl: "https://computora.gumroad.com/l/computoraai",
-  paypalUrl: "https://www.paypal.com/ncp/payment/2Z26KQBUTMAC4",
-};
-
-const businessEmailBody = [
-  "Hello Computora AI team,",
-  "",
-  "Product(s): Foldora AI / Galoria AI / Cleanora AI (select as needed)",
-  "Company or team:",
-  "Approximate computers/users:",
-  "Platforms needed (Windows, macOS, or mixed):",
-  "Organization workflow:",
-  "Reply email:",
-  "",
-  "Please do not attach files or confidential documents.",
-].join("\n");
-const businessContactUrl = "mailto:support@computoraai.com?subject=" + encodeURIComponent("Computora AI — Business Inquiry") + "&body=" + encodeURIComponent(businessEmailBody);
-
-function App() {
+export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeProduct, setActiveProduct] = useState(0);
-  const product = products[activeProduct];
-
+  const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); }
+    };
+    document.addEventListener("keydown", onEscape);
+    return () => document.removeEventListener("keydown", onEscape);
+  }, [menuOpen]);
 
-  return (
-    <div className="site-shell">
-      <header className="nav-wrap">
-        <nav className="nav container" aria-label="Main navigation">
-          <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Computora AI home">
-            <img className="brand-icon" src="/assets/computora-icon.png" alt="" />
-            <span>Computora <em>AI</em></span>
-          </a>
-          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}>
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-          <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-            <a href="#products" onClick={closeMenu}>Products</a>
-            <a href="#bundle" onClick={closeMenu}>Bundle</a>
-            <a href="#about" onClick={closeMenu}>Company</a>
-            <a href="/ai-desktop-software/" onClick={closeMenu}>AI desktop software</a>
-            <a href="#support" onClick={closeMenu}>Support</a>
-            <PaddleCheckoutButton location="header" className="nav-cta purchase-direct">Buy Bundle — $34.99</PaddleCheckoutButton>
+  return <div className="site-shell">
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="nav-wrap">
+      <nav className="container nav" aria-label="Main navigation">
+        <a className="wordmark" href="#top" aria-label="Computora AI home" onClick={closeMenu}><img src="/favicon.png" alt="" width="36" height="36" /><span>Computora <span className="brand-ai">AI</span></span></a>
+        <button className="menu-toggle" ref={menuButton} type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="main-navigation">{menuOpen ? <X /> : <Menu />}</button>
+        <div id="main-navigation" className={`nav-links ${menuOpen ? "is-open" : ""}`}>
+          <a href="#products" onClick={closeMenu}>Products</a><a href="#bundle" onClick={closeMenu}>The bundle</a><a href="#about" onClick={closeMenu}>Company</a><a href="#support" onClick={closeMenu}>Support</a>
+          <a className="button button-small button-dark" href="#products" onClick={closeMenu}>Find your software</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section className="hero" id="top" aria-labelledby="hero-title">
+        <div className="container hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow hero-eyebrow">THE COMPUTORA AI SOFTWARE FAMILY</p>
+            <h1 id="hero-title">Less digital friction.<br /><span>More room to focus.</span></h1>
+            <p className="hero-lede">Thoughtful desktop software for the work around your work. Organize your files, move to a new PC, or take a closer look at the things that need attention.</p>
+            <div className="hero-actions"><a className="button button-primary" href="#products">Explore all products</a><a className="button button-ghost" href="#bundle">Discover the $34.99 bundle</a></div>
+            <p className="hero-note"><Monitor size={17} aria-hidden="true" /> Focused desktop tools. Clear choices. Your workspace.</p>
           </div>
-        </nav>
-      </header>
-
-      <main id="top">
-        <section className="hero">
-          <div className="hero-grid" aria-hidden="true" />
-          <div className="container hero-inner">
-            <div className="hero-copy reveal">
-              <p className="kicker"><span className="kicker-dot" /> COMPUTORA AI / DESKTOP SOFTWARE</p>
-              <h1>Desktop software for <span>files, folders, and photos.</span></h1>
-              <p className="hero-lede">Computora AI publishes Foldora AI, Cleanora AI, and Galoria AI. Each desktop app helps with a different local organization task and lets you review proposed changes.</p>
-              <div className="hero-actions">
-                <a className="button button-light" href="#products">Explore our products <ArrowUpRight size={17} /></a>
-                <PaddleCheckoutButton location="hero" className="text-link purchase-direct">Buy Bundle — $34.99</PaddleCheckoutButton>
-              </div>
-            </div>
-            <div className="ecosystem-orbit reveal delay-1" aria-label="The Computora AI product family">
-              <div className="orbit-ring ring-one" /><div className="orbit-ring ring-two" />
-              <div className="orbit-core"><span>COMPUTORA</span><strong>AI</strong></div>
-              {products.map((item, index) => (
-                <a
-                  key={item.name}
-                  className={`orbit-product orbit-${index + 1} orbit-${item.accent} ${activeProduct === index ? "is-active" : ""}`}
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Explore ${item.name}`}
-                >
-                  <span className="orbit-icon-shell">
-                    {item.icon ? <img src={item.icon} alt="" /> : <span className="mini-mark">F</span>}
-                  </span>
-                  <span className="orbit-product-name">{item.name.replace(" AI", "")}</span>
-                </a>
-              ))}
-            </div>
+          <div className="family-panel" aria-label="Six products in the Computora AI family">
+            <div className="family-panel-heading"><span className="panel-mark"><img src="/favicon.png" width="28" height="28" alt="" /> Your digital toolkit</span><span className="panel-caption">COMPUTORA AI</span></div>
+            <div className="family-tiles">{products.map(product => <a className={`family-tile tone-${product.color}`} href={`#${product.id}`} key={product.id}><span className="tile-logo"><img src={product.icon} alt="" width="44" height="44" /></span><strong>{product.name}</strong><span>{product.category}</span></a>)}</div>
+            <div className="family-panel-footer"><span>Different tasks. One considered approach.</span><span className="family-count">6 focused tools</span></div>
           </div>
-          <div className="hero-foot container"><span>Built for real work</span><span>Focused desktop tools</span><span>Designed to last</span></div>
-        </section>
-
-        <section className="intro section" id="about">
-          <div className="container intro-grid">
-            <p className="section-label">01 / THE COMPANY</p>
-            <div className="intro-copy"><h2>Software should remove friction, not add another layer.</h2><p>We build practical tools for the parts of digital life that should simply work. Each product has one clear job, a considered interface, and enough intelligence to make the next step obvious.</p><p>Our apps analyze selected files locally. Purchase, download, license activation and periodic license validation require internet access; each product site explains its supported formats and review controls.</p></div>
-          </div>
-        </section>
-
-        <section className="products section" id="products">
-          <div className="container">
-            <div className="section-heading"><div><p className="section-label">02 / THE PRODUCT FAMILY</p><h2>Focused tools.<br /><i>One clear purpose.</i></h2></div><p className="heading-aside">Different digital spaces need different kinds of attention. Our products meet each one with calm, capable software.</p></div>
-            <div className="product-tabs" role="group" aria-label="Choose a product to preview">
-              {products.map((item, index) => <button key={item.name} type="button" aria-pressed={activeProduct === index} className={activeProduct === index ? "selected" : ""} onClick={() => setActiveProduct(index)}><span>0{index + 1}</span>{item.name}</button>)}
-            </div>
-            <div className={`product-showcase accent-${product.accent}`}>
-              <div className="showcase-copy"><p className="product-eyebrow">{product.eyebrow}</p><h3>{product.name}</h3><p className="showcase-description">{product.description}</p><p className="showcase-detail">{product.detail}</p><ul>{product.points.map((point) => <li key={point}><Check size={15} /> {point}</li>)}</ul><a className="button button-dark" href={product.url} target="_blank" rel="noreferrer">Explore {product.name.replace(" AI", "")} <ArrowUpRight size={17} /></a></div>
-              <div className="showcase-visual">{activeProduct === 0 ? <figure className="product-demo"><img src={product.image} alt="Foldora AI on Windows showing current and proposed folder structures side by side" width="1902" height="918" loading="lazy" /><figcaption>Actual Foldora preview: review the current and proposed folder structures before applying changes.</figcaption></figure> : <><div className="visual-glow" /><div className="window-chrome"><span /><span /><span /></div><div className="default-app-visual" aria-label={`${product.name} application preview`}><div className="default-app-top"><div className="default-app-brand">{product.icon ? <img src={product.icon} alt="" /> : <span className="mini-mark">F</span>}<strong>{product.name}</strong></div><span className="default-app-status">LOCAL WORKSPACE</span></div><div className="default-app-body"><div className="default-app-sidebar"><span className="active" /><span /><span /><span /></div><div className="default-app-content"><p className="default-app-title">{product.name.replace(" AI", "")} workspace</p><div className="default-app-lines"><i /><i /><i /></div><div className="default-app-panels"><span /><span /><span /></div><div className="default-app-footer"><b /> <small>Preview ready</small><em>Review changes</em></div></div></div></div></>}</div>
-            </div>
-            <div className="product-overview" aria-label="Compare Computora AI products">{products.map((item) => <article key={item.name}>
-              <h3>{item.name}</h3>
-              <p>{item.fit}</p>
-              <dl><dt>Platform</dt><dd>{item.platform}</dd><dt>Individual price</dt><dd>{item.price}</dd></dl>
-              <p className="product-limit">{item.limit}</p>
-              <div className="product-overview-links"><a href={item.url}>Official {item.name} website <ArrowUpRight size={14} /></a><a href={item.docsUrl}>Installation guide <ArrowUpRight size={14} /></a></div>
-            </article>)}<article>
-              <h3><img src="/assets/migratora-icon.png" alt="" width="32" height="32" style={{ verticalAlign: "middle", marginRight: 8 }} />Migratora</h3>
-              <p>Move selected app settings, bookmarks and personal files to your next PC.</p>
-              <dl><dt>Platform</dt><dd>Windows x64</dd><dt>Individual price</dt><dd>$29.99</dd></dl>
-              <p className="product-limit">Encrypted personal-file backups and reviewed restores. Sold separately from the Computora AI bundle.</p>
-              <div className="product-overview-links"><a href="https://migratora.computoraai.com/">Official Migratora website <ArrowUpRight size={14} /></a><a href="https://migratora.computoraai.com/docs/install/">Installation guide <ArrowUpRight size={14} /></a></div>
-            </article></div>
-          </div>
-        </section>
-
-        <section className="bundle section" id="bundle">
-          <div className="container bundle-grid">
-            <div className="bundle-copy">
-              <p className="section-label">03 / COMPLETE BUNDLE</p>
-              <h2>Three focused tools.<br /><i>One lifetime purchase.</i></h2>
-              <p className="bundle-lede">Get Foldora, Cleanora, and Galoria together for one early bundle price - no subscription and no recurring fees.</p>
-              <div className="bundle-products" aria-label="Products included in the bundle">
-                {products.map((item) => (
-                  <div key={item.name}>
-                    <span>{item.icon ? <img src={item.icon} alt="" /> : <span className="mini-mark">F</span>}{item.name}</span>
-                    <strong>{item.price}</strong>
-                  </div>
-                ))}
-              </div>
-              <div className="purchase-info"><h3>After you buy</h3><ol><li>Open your license email and copy your keys.</li><li>Download and install each app using your purchase instructions.</li><li>Open each app, paste its key and choose Activate.</li></ol><p><a href="https://foldoraai.com/docs/install/">Foldora guide</a> · <a href="https://cleanoraai.com/docs/install/">Cleanora guide</a> · <a href="https://galoriaai.com/docs/install/">Galoria guide</a></p></div>
-            </div>
-            <aside className="bundle-card purchase-panel" aria-label="Computora AI Complete Bundle pricing">
-              <p className="bundle-eyebrow">Computora AI Complete Bundle</p><p className="bundle-delivery-note">One-time purchase. Lifetime licenses. No subscription.</p>
-              <div className="bundle-price"><strong>{bundle.price}</strong><del>{bundle.referencePrice}</del></div>
-              <p className="bundle-saving">Save {bundle.savings} versus buying separately</p>
-              <ul>
-                <li><Check size={16} /> Foldora AI lifetime license</li>
-                <li><Check size={16} /> Cleanora AI lifetime license</li>
-                <li><Check size={16} /> Galoria AI lifetime license</li>
-              </ul>
-              <p className="bundle-delivery-note">License keys emailed instantly after successful payment.</p>
-              <p className="purchase-tax">Prices in USD. Any applicable tax is shown before you pay.</p>
-              <div className="bundle-actions purchase-options">
-                <PaddleCheckoutButton />
-                {paddlePrimaryVisible && <PaymentMethods />}
-                {!paddlePrimaryVisible && <a className="button button-light" href={bundle.checkoutUrl} target="_blank" rel="noreferrer">Buy bundle with card <ArrowUpRight size={17} /></a>}
-                <a className="button button-paypal" href={bundle.paypalUrl} target="_blank" rel="noreferrer">Pay with PayPal <ArrowUpRight size={17} /></a>
-                {paddlePrimaryVisible && <a className="button paddle-gumroad-alternative" href={bundle.checkoutUrl} target="_blank" rel="noreferrer"><span className="gumroad-brand" aria-hidden="true"><img src="/gumroad-mark.svg" alt="" width="16" height="16" /></span>Buy via Gumroad</a>}
-                {paddlePrimaryVisible && <p className="paddle-checkout-assurance">Secure payment through Paddle.</p>}
-              </div>
-
-            </aside>
-          </div>
-        </section>
-
-        <section className="section" id="faq" aria-labelledby="homepage-faq-title">
-          <div className="container">
-            <h2 id="homepage-faq-title">Frequently asked questions</h2>
-            <div className="product-overview">
-              {homepageFaqs.map(({ q, a }) => (
-                <article key={q}><h3>{q}</h3><p>{a}</p></article>
-              ))}
-            </div>
-            <p><a href="/software-product-family/">Compare the products and supported platforms</a></p>
-          </div>
-        </section>
-
-        <section className="principles section" id="support">
-          <div className="container principles-grid"><div><p className="section-label">04 / OUR APPROACH</p><h2>Useful AI, made quiet.</h2><p className="principles-lede">The best software earns its place by making the everyday feel lighter.</p></div><div className="principle-list"><article><span>01</span><div><h3>Built for real work</h3><p>Clear outcomes over feature lists. Every workflow starts with a problem worth solving.</p></div></article><article><span>02</span><div><h3>Simple by design</h3><p>Intelligence should make software easier to use, not give you another system to learn.</p></div></article><article><span>03</span><div><h3>Desktop-first</h3><p>Focused tools with the access and responsiveness that everyday files and photos deserve.</p></div></article><article><span>04</span><div><h3>Careful with your data</h3><p>Our products are designed around local workflows where the work can stay on your machine.</p></div></article></div></div>
-        </section>
-
-        <section className="statement section"><div className="container statement-inner"><p className="section-label">05 / THE LONG VIEW</p><blockquote>"We build focused software for the parts of digital life that should simply work."</blockquote><p className="statement-copy">Foldora, Cleanora, and Galoria are the beginning of a broader family of intelligent desktop tools - each small enough to feel personal, and considered enough to last.</p><a className="text-link dark-link" href="/software-product-family/">Meet the product family <ChevronRight size={16} /></a></div></section>
-
-        <section className="business-section section" id="business" aria-labelledby="business-heading">
-          <div className="container business-inner">
-            <div className="business-copy">
-              <p className="section-label">For organizations and professional teams</p>
-              <h2 id="business-heading">Software for individuals. <i>Solutions for business.</i></h2>
-              <p>Computora AI publishes Foldora AI, Cleanora AI, and Galoria AI for file, folder, and image organization. Business licensing is available on request. For company licensing, multi-computer requirements, or team use, contact us to discuss your needs directly.</p>
-            </div>
-            <a className="button button-dark business-button" href={businessContactUrl}>Contact Computora AI for Business <ArrowUpRight size={17} aria-hidden="true" /></a>
-          </div>
-        </section>
-
-        <section className="final-cta"><div className="container final-inner"><p className="section-label">06 / START HERE</p><h2>Find the right tool<br /><i>for your digital workspace.</i></h2><a className="button button-light" href="#products">Explore our software <ArrowUpRight size={17} /></a><div className="final-products">{products.map((item) => <a href={item.url} target="_blank" rel="noreferrer" key={item.name}>{item.icon ? <img src={item.icon} alt="" /> : <span className="mini-mark">F</span>}<span>{item.name}</span><ArrowUpRight size={15} /></a>)}</div></div></section>
-      </main>
-
-      <footer className="footer"><div className="container footer-top"><a className="wordmark" href="#top"><img className="brand-icon" src="/assets/computora-icon.png" alt="" /><span>Computora <em>AI</em></span></a><p>Desktop software for files,<br />folders, and photos.</p><div className="footer-nav"><div><p>Products</p>{products.map((item) => <a href={item.url} key={item.name}>{item.seoLinkLabel}</a>)}</div><div><p>Resources</p><a href="/ai-desktop-software/">AI desktop software</a><a href="/software-product-family/">Product family</a><a href="/about/">About Computora AI</a><a href="/legal/licensing/">Licensing</a><a href="/legal/terms/">Terms of Service</a><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/refunds/">Refund Policy</a></div><div><p>Support</p><a href="mailto:support@computoraai.com">Email Computora AI</a>{products.map((item) => <a href={item.docsUrl} key={item.name}>{item.name} installation</a>)}</div></div></div><div className="container footer-bottom"><span>Copyright 2026 Computora AI</span><span>Focused tools. Less digital clutter.</span></div></footer>
-    </div>
-  );
+        </div>
+        <div className="container hero-bottom"><span>A little more order. A little less effort.</span><a href="#products">Meet the product family <ChevronDown size={16} aria-hidden="true" /></a></div>
+      </section>
+      <section className="trust-strip" aria-label="Our approach"><div className="container trust-grid">
+        <div><Monitor aria-hidden="true" /><span><strong>Built for your desktop</strong><small>Tools with a specific job to do</small></span></div>
+        <div><ShieldCheck aria-hidden="true" /><span><strong>Local workflows</strong><small>Understand each product’s data handling</small></span></div>
+        <div><LifeBuoy aria-hidden="true" /><span><strong>Support from the publisher</strong><small>Product guides and a direct contact</small></span></div>
+      </div></section>
+      <section className="section products" id="products" aria-labelledby="products-heading">
+        <div className="container">
+          <div className="section-heading"><div><p className="eyebrow">PURPOSEFUL SOFTWARE</p><h2 id="products-heading">Find the right tool<br />for your next task.</h2></div><p>One family. Six focused products. Start with the problem you want to solve, then explore the details at each product’s home.</p></div>
+          <div className="portfolio-grid">{products.map(product => <article className={`product-card tone-${product.color}`} id={product.id} key={product.id} data-product={product.id}>
+            <div className="product-visual"><span className="product-category">{product.category}</span><img src={product.icon} alt={`${product.name} logo`} width="80" height="80" loading="lazy" /><span className="product-visual-label">{product.bundled ? "Included in the organization bundle" : "A standalone Computora AI product"}</span></div>
+            <div className="product-body"><p className="platform"><Monitor size={14} aria-hidden="true" /> {product.platform}</p><h3>{product.name}</h3><p className="product-description">{product.description}</p><p className="product-detail">{product.detail}</p><div className="product-pricing"><span><strong>${product.price}</strong><span className="currency"> USD</span></span><span>{product.priceNote}</span></div><div className="product-actions"><a className="button button-dark" href={product.url}>Explore {product.name}</a><a className="purchase-link" href={product.purchaseUrl}>{product.purchaseLabel}</a></div><p className="product-note">{product.note}</p></div>
+          </article>)}</div>
+          <p className="portfolio-footnote">Prices in USD. Applicable taxes are shown at checkout. Product availability, system requirements and licensing are explained on each product’s website. <a href="/software-product-family/">Read the product comparison</a>.</p>
+          <div className="preview-section"><div><p className="eyebrow">A CLOSER LOOK AT FOLDORA</p><h3>See the plan.<br />Then make the decision.</h3><p>Foldora shows current and proposed folder structures side by side. Review the changes before you apply them.</p><a className="inline-link" href="https://foldoraai.com/">Explore Foldora AI</a></div><figure><img src="/assets/foldora-demo.png" alt="Actual Foldora AI Windows preview showing current and proposed folder structures side by side" width="1902" height="918" loading="lazy" /><figcaption>Actual Foldora preview. Review controls and recovery limits vary by product.</figcaption></figure></div>
+        </div>
+      </section>
+      <section className="bundle section" id="bundle" aria-labelledby="bundle-heading"><div className="container bundle-grid">
+        <div className="bundle-copy"><p className="eyebrow">BETTER TOGETHER</p><h2 id="bundle-heading">An organized workspace.<br /><span>Three tools to get there.</span></h2><p className="bundle-lede">The Computora AI Complete Bundle brings Foldora, Cleanora and Galoria together. One purchase for your files, folders and photos.</p><div className="bundle-products">{bundledProducts.map(product => <div key={product.id}><span><img src={product.icon} alt="" width="34" height="34" /><span><strong>{product.name}</strong><small>{product.category}</small></span></span><span>${product.price}</span></div>)}</div><p className="bundle-scope">This bundle includes these three organization apps only. Migratora, Repairora and Recoverora are separate products.</p><div className="purchase-info"><h3>From purchase to your first plan</h3><ol><li>Receive your license keys by email after successful payment.</li><li>Download and install each app using your purchase instructions.</li><li>Open the app, enter your key and activate your license.</li></ol><p><a href="https://foldoraai.com/docs/install/">Foldora guide</a> · <a href="https://cleanoraai.com/docs/install/">Cleanora guide</a> · <a href="https://galoriaai.com/docs/install/">Galoria guide</a></p></div></div>
+        <aside className="bundle-card purchase-panel" aria-label="Computora AI Complete Bundle pricing"><span className="bundle-badge">THE ORGANIZATION BUNDLE</span><h3>Computora AI Complete Bundle</h3><p>One-time purchase. Lifetime licenses.<br />No subscription or recurring fees.</p><div className="bundle-price"><strong>$34.99</strong><span><del>$39.97</del><small>USD</small></span></div><p className="bundle-saving">Save $4.98 versus buying separately</p><ul>{bundledProducts.map(product => <li key={product.id}><Check size={18} aria-hidden="true" />{product.name} lifetime license</li>)}</ul><p className="bundle-delivery-note">License keys emailed instantly after successful payment.</p><p className="purchase-tax">Any applicable tax is shown before you pay.</p><div className="bundle-actions purchase-options"><PaddleCheckoutButton />{paddlePrimaryVisible && <PaymentMethods />}{!paddlePrimaryVisible && <a className="button button-light" href="https://computora.gumroad.com/l/computoraai" target="_blank" rel="noreferrer">Buy bundle with card</a>}<a className="button button-paypal" href="https://www.paypal.com/ncp/payment/2Z26KQBUTMAC4" target="_blank" rel="noreferrer">Pay with PayPal</a>{paddlePrimaryVisible && <><a className="button paddle-gumroad-alternative" href="https://computora.gumroad.com/l/computoraai" target="_blank" rel="noreferrer"><img src="/gumroad-mark.svg" alt="" width="18" height="18" />Buy via Gumroad</a><p className="paddle-checkout-assurance">Secure payment through Paddle.</p></>}</div><a className="bundle-policy" href="/legal/licensing/">Read the licensing policy before you buy</a></aside>
+      </div></section>
+      <section className="section company" id="about"><div className="container company-grid"><div><p className="eyebrow">THE COMPANY BEHIND THE TOOLS</p><h2>Software should remove friction,<br /><span>not add another layer.</span></h2><a className="inline-link" href="/about/">Get to know Computora AI</a></div><div className="company-copy"><p>We build practical tools for the parts of digital life that should simply work. Each product has one clear job, a considered interface, and enough intelligence to make the next step obvious.</p><p>Our products are designed around local workflows where the work can stay on your machine. Purchase, download, activation and periodic license validation need internet access. Each product explains supported formats, privacy terms and review controls.</p><div className="company-values"><div><FolderOpen size={21} aria-hidden="true" /><h3>Clear outcomes</h3><p>Focused tools for real work, without another system to learn.</p></div><div><ShieldCheck size={21} aria-hidden="true" /><h3>Informed decisions</h3><p>Review requirements and recovery limits. Keep a backup before bulk changes.</p></div></div></div></div></section>
+      <section className="section faq-section" id="faq" aria-labelledby="homepage-faq-title"><div className="container faq-grid"><div><p className="eyebrow">A FEW HELPFUL ANSWERS</p><h2 id="homepage-faq-title">Before you<br />get started.</h2><p>Need something more specific?<br /><a className="inline-link" href="mailto:support@computoraai.com">Talk to our support team</a></p></div><div className="faq-list">{homepageFaqs.map(({ q, a }) => <details key={q}><summary>{q}<ChevronDown size={18} aria-hidden="true" /></summary><p>{a}</p></details>)}</div></div></section>
+      <section className="business-section" id="business" aria-labelledby="business-heading"><div className="container business-inner"><div><p className="eyebrow">FOR ORGANIZATIONS & PROFESSIONAL TEAMS</p><h2 id="business-heading">Individual tools.<br />Room for your whole team.</h2><p>Business licensing is available on request. Tell us about your company, platforms and multi-computer requirements, and we’ll discuss the options directly.</p></div><a className="button button-dark" href={businessContactUrl}>Contact Computora AI for Business</a></div></section>
+      <section className="support-banner" id="support"><div className="container support-inner"><LifeBuoy size={32} aria-hidden="true" /><div><h2>A real point of contact.</h2><p>Installation questions, product fit or a purchase issue? We’re here to help.</p></div><a href="mailto:support@computoraai.com">support@computoraai.com</a></div></section>
+    </main>
+    <footer className="footer"><div className="container footer-top"><div className="footer-brand"><a className="wordmark" href="#top"><img src="/favicon.png" alt="" width="36" height="36" /><span>Computora <span className="brand-ai">AI</span></span></a><p>Focused software.<br />A little less digital friction.</p></div><div className="footer-group"><h2>Our products</h2>{products.map(product => <a href={product.url} key={product.id}>{product.name}</a>)}</div><div className="footer-group"><h2>Explore</h2><a href="#bundle">Complete Bundle</a><a href="/software-product-family/">Product family & comparison</a><a href="/ai-desktop-software/">AI desktop software</a><a href="/about/">About Computora AI</a><a href={businessContactUrl}>Business licensing</a><a href="mailto:support@computoraai.com">Contact support</a></div><div className="footer-group"><h2>Guides & policies</h2>{bundledProducts.map(product => <a key={product.id} href={product.docsUrl}>{product.name} installation</a>)}<a href="https://migratora.computoraai.com/docs/install/">Migratora installation</a><a href="/legal/licensing/">Licensing policy</a><a href="/legal/terms/">Terms of Service</a><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/refunds/">Refund Policy</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Computora AI</span><span>Thoughtful tools for your digital workspace.</span></div></footer>
+  </div>;
 }
-
-export default App;

@@ -1,7 +1,15 @@
 export const homepageFaqs = [
   {
     q: "Which Computora AI app should I choose?",
-    a: "Choose Foldora for mixed-file organization and renaming, Cleanora for metadata-based folder cleanup, or Galoria for photo and image-folder organization. Each app lets you review proposed changes before applying them.",
+    a: "Choose Foldora for mixed-file organization and renaming, Cleanora for metadata-based folder cleanup, or Galoria for photo and image-folder organization. Migratora helps move selected settings and personal files to another Windows PC. Repairora focuses on PC diagnostics and maintenance; Recoverora focuses on supported MP4/MOV diagnostics and repair. Check each product's current availability and requirements before buying.",
+  },
+  {
+    q: "Does the Complete Bundle include all six products?",
+    a: "No. The $34.99 USD Complete Bundle includes lifetime licenses for Foldora AI, Cleanora AI and Galoria AI only. Migratora, Repairora and Recoverora are separate products. The bundle does not extend an app's platform support or recovery capabilities.",
+  },
+  {
+    q: "Can I buy Repairora and Recoverora now?",
+    a: "Their public websites currently show a planned $39.99 USD one-time price with checkout closed. Use each product's pricing and availability page for the current status before making a purchase decision.",
   },
   {
     q: "Which apps support macOS?",
