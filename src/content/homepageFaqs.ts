@@ -9,7 +9,7 @@ export const homepageFaqs = [
   },
   {
     q: "Can I buy Repairora and Recoverora now?",
-    a: "Their public websites currently show a planned $39.99 USD one-time price with checkout closed. Use each product's pricing and availability page for the current status before making a purchase decision.",
+    a: "Yes. Repairora and Recoverora are each available on Gumroad for $39.99 USD as separate one-time purchases. Recoverora's diagnosis and preview are free; the license enables export. For both products, Computora support delivers license keys manually by email after payment verification; delivery is not instant. Repairora's Paddle checkout remains disabled. Check the linked Gumroad pages for current pricing and purchase details.",
   },
   {
     q: "Which apps support macOS?",

@@ -20,10 +20,22 @@ html = html.replace(schemaPattern, (_, opening, json, closing) => {
   list.itemListElement = products.map((product, index) => ({ "@type": "ListItem", position: index + 1, item: { "@id": product.url + "#software", name: product.name, url: product.url } }));
   for (const product of products.filter(product => !product.bundled)) {
     const id = product.url + "#software";
-    const entry = { "@type": "SoftwareApplication", "@id": id, name: product.name, applicationCategory: "UtilitiesApplication", operatingSystem: "Windows x64", url: product.url, description: `${product.detail} ${product.note}`, publisher: { "@id": "https://computoraai.com/#organization" } };
+    const entry = { "@type": "SoftwareApplication", "@id": id, name: product.name, applicationCategory: "UtilitiesApplication", operatingSystem: "Windows x64", url: product.url, description: `${product.detail} ${product.note}`, publisher: { "@id": "https://computoraai.com/#organization" }, offers: { "@type": "Offer", price: product.price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: product.purchaseUrl } };
     const existing = graph.findIndex((node: Record<string, unknown>) => node["@id"] === id);
     if (existing < 0) graph.push(entry); else graph[existing] = entry;
   }
   return opening + JSON.stringify(schema).replace(/</g, "\\u003c") + closing;
 });
 if (html !== fs.readFileSync("index.html", "utf8")) fs.writeFileSync("index.html", html);
+
+const familyPath = "public/software-product-family/index.html";
+const family = fs.readFileSync(familyPath, "utf8");
+const updatedFamily = family.replace(schemaPattern, (_, opening, json, closing) => {
+  const schema = JSON.parse(json);
+  const graph = schema["@graph"];
+  graph.find((node: Record<string, unknown>) => node["@type"] === "ItemList").itemListElement = products.map((product, index) => ({ "@type": "ListItem", position: index + 1, name: product.name, url: product.url }));
+  graph.find((node: Record<string, unknown>) => node["@type"] === "CollectionPage").description = family.match(/<meta name="description" content="([^"]+)"/)![1];
+  graph.find((node: Record<string, unknown>) => node["@type"] === "FAQPage").mainEntity.find((entry: { name: string }) => entry.name === "Are these subscriptions?").acceptedAnswer.text = family.match(/<h3>Are these subscriptions\?<\/h3>\s*<p>([^<]*)<\/p>/)![1];
+  return opening + JSON.stringify(schema).replace(/</g, "\\u003c") + closing;
+});
+if (updatedFamily !== family) fs.writeFileSync(familyPath, updatedFamily);
