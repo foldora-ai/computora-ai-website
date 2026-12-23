@@ -174,7 +174,7 @@ function App() {
 
         <section className="products section" id="products">
           <div className="container">
-            <div className="section-heading"><div><p className="section-label">02 / THE PRODUCT FAMILY</p><h2>Three tools.<br /><i>One clear purpose.</i></h2></div><p className="heading-aside">Different digital spaces need different kinds of attention. Our products meet each one with calm, capable software.</p></div>
+            <div className="section-heading"><div><p className="section-label">02 / THE PRODUCT FAMILY</p><h2>Focused tools.<br /><i>One clear purpose.</i></h2></div><p className="heading-aside">Different digital spaces need different kinds of attention. Our products meet each one with calm, capable software.</p></div>
             <div className="product-tabs" role="group" aria-label="Choose a product to preview">
               {products.map((item, index) => <button key={item.name} type="button" aria-pressed={activeProduct === index} className={activeProduct === index ? "selected" : ""} onClick={() => setActiveProduct(index)}><span>0{index + 1}</span>{item.name}</button>)}
             </div>
@@ -188,7 +188,13 @@ function App() {
               <dl><dt>Platform</dt><dd>{item.platform}</dd><dt>Individual price</dt><dd>{item.price}</dd></dl>
               <p className="product-limit">{item.limit}</p>
               <div className="product-overview-links"><a href={item.url}>Official {item.name} website <ArrowUpRight size={14} /></a><a href={item.docsUrl}>Installation guide <ArrowUpRight size={14} /></a></div>
-            </article>)}</div>
+            </article>)}<article>
+              <h3><img src="/assets/migratora-icon.png" alt="" width="32" height="32" style={{ verticalAlign: "middle", marginRight: 8 }} />Migratora</h3>
+              <p>Move selected app settings, bookmarks and personal files to your next PC.</p>
+              <dl><dt>Platform</dt><dd>Windows x64</dd><dt>Individual price</dt><dd>$29.99</dd></dl>
+              <p className="product-limit">Encrypted personal-file backups and reviewed restores. Sold separately from the Computora AI bundle.</p>
+              <div className="product-overview-links"><a href="https://migratora.computoraai.com/">Official Migratora website <ArrowUpRight size={14} /></a><a href="https://migratora.computoraai.com/docs/install/">Installation guide <ArrowUpRight size={14} /></a></div>
+            </article></div>
           </div>
         </section>
 
