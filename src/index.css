@@ -57,11 +57,13 @@
 
 /* Extend the original product-family layout to six desktop tools. */
 /* Transform-only motion; the core remains outside the rotating track. */
+.hero-bundle-cta,.hero-bundle-cta:hover{color:#11110f;background:#f5f4ef}
 .orbit-track{position:absolute;top:50%;left:50%;width:calc(100% - 24px);max-width:461px;aspect-ratio:1;translate:-50% -50%;animation:orbit-clockwise 90s linear infinite;pointer-events:none}
 .orbit-track .orbit-product{pointer-events:auto;animation:orbit-upright 90s linear infinite;transition:scale .3s ease,border-color .3s ease,box-shadow .3s ease}
 .orbit-track .orbit-product:hover,.orbit-track .orbit-product:focus-visible{scale:1.06;border-color:rgba(var(--orbit-accent),.95);box-shadow:inset 0 1px 0 #ffffff1a,0 18px 40px #0005,0 0 42px rgba(var(--orbit-accent),.24)}
 .ecosystem-orbit .ring-one{animation:orbit-breathe 12s ease-in-out infinite}
 .ecosystem-orbit .ring-two{animation:orbit-clockwise 120s linear infinite}
+.orbit-track,.orbit-track .orbit-product,.ecosystem-orbit .ring-two{animation-direction:reverse}
 .ecosystem-orbit:hover .orbit-track,.ecosystem-orbit:hover .orbit-product,.ecosystem-orbit:hover .orbit-ring,.ecosystem-orbit:focus-within .orbit-track,.ecosystem-orbit:focus-within .orbit-product,.ecosystem-orbit:focus-within .orbit-ring{animation-play-state:paused}
 @keyframes orbit-clockwise{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes orbit-upright{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}

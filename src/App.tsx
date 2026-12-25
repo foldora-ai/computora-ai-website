@@ -82,7 +82,7 @@ function App() {
               <p className="hero-lede">Organize files and photos, move to a new PC, review maintenance, or repair supported videos. Meet Foldora AI, Cleanora AI, Galoria AI, Migratora, Repairora and Recoverora.</p>
               <div className="hero-actions">
                 <a className="button button-light" href="#products">Explore our products <ArrowUpRight size={17} /></a>
-                <PaddleCheckoutButton location="hero" className="text-link purchase-direct">Buy Bundle — $34.99</PaddleCheckoutButton>
+                <a href="#bundle" className="button button-light hero-bundle-cta">Buy Bundle</a>
               </div>
             </div>
             <div className="ecosystem-orbit reveal delay-1" aria-label="The Computora AI product family">
