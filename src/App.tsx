@@ -67,7 +67,7 @@ function App() {
             <a href="#about" onClick={closeMenu}>Company</a>
             <a href="/ai-desktop-software/" onClick={closeMenu}>AI desktop software</a>
             <a href="#support" onClick={closeMenu}>Support</a>
-            <PaddleCheckoutButton location="header" className="nav-cta purchase-direct">Buy Bundle — $34.99</PaddleCheckoutButton>
+            <a href="#bundle" onClick={closeMenu} className="nav-cta purchase-direct">Buy Bundle</a>
           </div>
         </nav>
       </header>
