@@ -88,6 +88,7 @@ function App() {
             <div className="ecosystem-orbit reveal delay-1" aria-label="The Computora AI product family">
               <div className="orbit-ring ring-one" /><div className="orbit-ring ring-two" />
               <div className="orbit-core"><span>COMPUTORA</span><strong>AI</strong></div>
+              <div className="orbit-track">
               {products.map((item, index) => (
                 <a
                   key={item.name}
@@ -103,6 +104,7 @@ function App() {
                   <span className="orbit-product-name">{item.name.replace(" AI", "")}</span>
                 </a>
               ))}
+              </div>
             </div>
           </div>
           <div className="hero-foot container"><span>Built for real work</span><span>Focused desktop tools</span><span>Designed to last</span></div>
