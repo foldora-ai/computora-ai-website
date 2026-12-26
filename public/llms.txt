@@ -1,17 +1,21 @@
 # Computora AI
 
-> Computora AI publishes focused desktop software for organizing files, cleaning Downloads folders, and organizing photo collections.
+> Computora AI publishes six desktop tools. The $34.99 USD Complete Bundle includes only Foldora AI, Cleanora AI and Galoria AI. Migratora, Repairora and Recoverora are sold separately.
 
 ## Official product family
 
 - [Foldora AI](https://foldoraai.com/): Local AI file organizer with Windows and separate Mac releases. It proposes folders and filenames for review; Mac buyers should confirm package delivery and license compatibility with Foldora support before paying.
 - [Cleanora AI](https://cleanoraai.com/): Metadata-based Downloads folder organizer for Windows with exact destination previews, audit history, and undo.
 - [Galoria AI](https://galoriaai.com/): Local photo organizer for Windows that previews proposed image categories and destinations.
+- [Migratora](https://migratora.computoraai.com/): Move selected settings and files between two Windows PCs. USD 29.99 once for two PCs.
+- [Repairora](https://repairora.computoraai.com/): Windows x64 diagnostics and reviewed maintenance. [Buy Repairora on Gumroad](https://computora.gumroad.com/l/repairora) for USD 39.99 once.
+- [Recoverora](https://recoverora.computoraai.com/): Diagnose damaged MP4 and MOV files and preview supported repairs for free on Windows x64. [Buy Recoverora on Gumroad](https://computora.gumroad.com/l/recoverora) for USD 39.99 once to export. External FFmpeg and FFprobe are required for repair and preview.
+- Repairora and Recoverora license keys are emailed manually by Computora support after payment verification. Delivery is not instant.
 
 ## Website pages
 
 - [AI desktop software](https://computoraai.com/ai-desktop-software/): Overview of the Computora AI software family and its desktop-first approach.
-- [Software product family](https://computoraai.com/software-product-family/): Product comparison page for Foldora AI, Cleanora AI, and Galoria AI.
+- [Software product family](https://computoraai.com/software-product-family/): Compare all six apps by task, platform, individual price and bundle inclusion.
 - [About Computora AI](https://computoraai.com/about/): Company overview and product philosophy.
 
 ## Purchase options
